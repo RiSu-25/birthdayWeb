@@ -24,3 +24,362 @@ body {
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
 }
+
+@layer utilities {
+  @keyframes gradient {
+    0% {
+      background-position: 0% 50%;
+    }
+    50% {
+      background-position: 100% 50%;
+    }
+    100% {
+      background-position: 0% 50%;
+    }
+  }
+  .animate-gradient {
+    background-size: 200% 200%;
+    animation: gradient 6s ease infinite;
+  }
+}
+
+/* css for the box gallery part */
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+@keyframes spin-slow {
+  0% {
+    transform: rotateY(0deg) rotateX(0deg);
+  }
+  100% {
+    transform: rotateY(360deg) rotateX(360deg);
+  }
+}
+
+@keyframes spin-fast {
+  0% {
+    transform: rotateY(0deg) rotateX(0deg);
+  }
+  100% {
+    transform: rotateY(720deg) rotateX(720deg);
+  }
+}
+
+.animate-spin-slow {
+  animation: spin-slow 20s infinite linear;
+}
+
+.hover\:animate-spin-fast:hover {
+  animation: spin-fast 10s infinite linear;
+}
+
+/* css for cake part  */
+@keyframes fall {
+  0% {
+    transform: translateY(-200px);
+    opacity: 0;
+  }
+  100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+.animate-fall {
+  animation: fall 0.8s ease-out forwards;
+}
+
+@keyframes flicker {
+  0% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.6;
+    transform: scale(1.1);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+.animate-flicker {
+  animation: flicker 0.8s infinite alternate;
+}
+
+@keyframes twinkle {
+  0% {
+    opacity: 0.3;
+    transform: scale(0.9);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.2);
+  }
+  100% {
+    opacity: 0.3;
+    transform: scale(0.9);
+  }
+}
+.animate-twinkle {
+  animation: twinkle 1.5s infinite ease-in-out;
+}
+
+/* Star layers */
+.stars,
+.stars2,
+.stars3 {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background-repeat: repeat;
+  background-position: 0 0;
+  top: 0;
+  left: 0;
+}
+
+.stars {
+  background-image: radial-gradient(2px 2px at 20px 30px, white, transparent),
+    radial-gradient(1.5px 1.5px at 100px 150px, white, transparent),
+    radial-gradient(1px 1px at 200px 250px, white, transparent),
+    radial-gradient(2px 2px at 300px 400px, white, transparent),
+    radial-gradient(1px 1px at 400px 600px, white, transparent);
+  animation: moveStars 60s linear infinite;
+}
+
+.stars2 {
+  background-image: radial-gradient(
+      1.5px 1.5px at 50px 80px,
+      #a1c4fd,
+      transparent
+    ),
+    radial-gradient(2px 2px at 150px 300px, #fbc2eb, transparent),
+    radial-gradient(1px 1px at 350px 500px, #ffffff, transparent),
+    radial-gradient(2px 2px at 500px 700px, #f1f1f1, transparent);
+  animation: moveStars 80s linear infinite;
+}
+
+.stars3 {
+  background-image: radial-gradient(2px 2px at 70px 120px, #ffd700, transparent),
+    radial-gradient(1.5px 1.5px at 250px 400px, #add8e6, transparent),
+    radial-gradient(1px 1px at 450px 600px, #fffacd, transparent);
+  animation: moveStars 120s linear infinite;
+}
+
+/* Stars animation */
+@keyframes moveStars {
+  from {
+    background-position: 0 0;
+  }
+  to {
+    background-position: -1000px 1000px;
+  }
+}
+
+/* 3D Card Flip Classes */
+.perspective {
+  perspective: 1000px;
+}
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+.backface-hidden {
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+}
+.rotate-y-180 {
+  transform: rotateY(180deg);
+}
+
+/* css of cake  */
+/* Cake 3D rotation animation */
+@keyframes cake-rotate {
+  0% {
+    transform: rotateY(0deg);
+  }
+  100% {
+    transform: rotateY(360deg);
+  }
+}
+
+.animate-cake-rotate {
+  animation: cake-rotate 6s linear infinite;
+  transform-style: preserve-3d;
+}
+
+/* birthdayCard css  */
+@keyframes lidOpen {
+  0% {
+    transform: rotateX(0deg);
+  }
+  100% {
+    transform: rotateX(-60deg);
+  }
+}
+
+.animate-lidOpen {
+  animation: lidOpen 0.6s forwards;
+  transform-origin: bottom center;
+}
+
+/* Card flip helpers (used as fallback if you prefer classes) */
+.rotate-y-180 {
+  transform: rotateY(180deg);
+}
+.backface-hidden {
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+}
+
+/* (Optional) small helper if you want CSS float fallback */
+@keyframes floatFallback {
+  0% {
+    transform: translateY(100vh);
+    opacity: 0;
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-10vh);
+    opacity: 0;
+  }
+}
+
+.animate-float-fallback {
+  animation-name: floatFallback;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+/* css for quotes folder  */
+/* Custom animation for modal popup */
+@keyframes popIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.animate-popIn {
+  animation: popIn 320ms ease;
+}
+
+/* css of lastPage  */
+@keyframes float-bubble {
+  0% {
+    transform: translateY(0) scale(1);
+    opacity: 0.7;
+  }
+  50% {
+    transform: translateY(-50px) scale(1.1);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-100px) scale(1);
+    opacity: 0.7;
+  }
+}
+
+.animate-float-bubble {
+  animation: float-bubble 6s infinite ease-in-out;
+}
+
+@keyframes slow-cloud {
+  0% {
+    transform: translateX(0);
+  }
+  50% {
+    transform: translateX(50px);
+  }
+  100% {
+    transform: translateX(0);
+  }
+}
+
+.animate-slow-cloud {
+  animation: slow-cloud 20s infinite ease-in-out;
+}
+
+/* css for the heart page  */
+/* Stars */
+@keyframes twinkle {
+  0%, 100% { opacity: 0.8; }
+  50% { opacity: 0.2; }
+}
+.animate-twinkle {
+  animation: twinkle 2s infinite ease-in-out;
+}
+
+/* Heart dot */
+@keyframes heartDot {
+  0% { transform: scale(0); opacity: 0; }
+  50% { transform: scale(1.2); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}
+.animate-heartDot {
+  animation: heartDot 0.5s forwards;
+}
+
+/* Heartbeat */
+@keyframes heartbeat {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.08); }
+}
+.animate-heartbeat {
+  animation: heartbeat 1.5s infinite ease-in-out;
+}
+
+/* Fade In */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.animate-fadeIn {
+  animation: fadeIn 2s ease forwards;
+}
+
+/* Glow effect for text */
+@keyframes glow {
+  0%, 100% {
+    text-shadow: 0 0 10px #ff4d6d, 0 0 20px #ff4d6d, 0 0 30px #ff99ac;
+  }
+  50% {
+    text-shadow: 0 0 20px #ff99ac, 0 0 40px #ff4d6d, 0 0 60px #ff1e56;
+  }
+}
+.animate-glow {
+  animation: glow 2s infinite alternate;
+}
+
+
+/* Clouds */
+@keyframes clouds {
+  0% { transform: translateX(-10%) translateY(0); }
+  50% { transform: translateX(10%) translateY(-5%); }
+  100% { transform: translateX(-10%) translateY(0); }
+}
+.animate-clouds {
+  animation: clouds 30s ease-in-out infinite alternate;
+}
+.animate-clouds-slow {
+  animation: clouds 60s ease-in-out infinite alternate;
+}
+
+/* Petals falling */
+@keyframes petalFall {
+  0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+  50% { transform: translateY(60vh) rotate(180deg); opacity: 0.9; }
+  100% { transform: translateY(130vh) rotate(360deg); opacity: 0; }
+}
+.animate-petalFall {
+  animation-name: petalFall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+
